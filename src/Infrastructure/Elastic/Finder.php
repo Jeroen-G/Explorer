@@ -27,7 +27,8 @@ class Finder
             'body' => $this->builder->buildQuery(),
         ];
 
-        $rawResults = $this->client->search($query)->asArray();
+        // The index may be null, in which case Elasticsearch searches across all indices.
+        $rawResults = $this->client->search($query)->asArray(); // @phpstan-ignore argument.type
 
         return new Results($rawResults);
     }

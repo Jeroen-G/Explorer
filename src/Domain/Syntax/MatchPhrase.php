@@ -10,7 +10,7 @@ class MatchPhrase implements SyntaxInterface
 
     private mixed $value;
 
-    public function __construct(string $field, $value = null)
+    public function __construct(string $field, mixed $value = null)
     {
         $this->field = $field;
         $this->value = $value;

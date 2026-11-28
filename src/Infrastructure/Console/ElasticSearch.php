@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace JeroenG\Explorer\Infrastructure\Console;
 
 use Illuminate\Console\Command;
-use Laravel\Scout\Searchable;
 
 class ElasticSearch extends Command
 {
@@ -18,11 +17,13 @@ class ElasticSearch extends Command
 
     public function handle(): int
     {
-        /** @var Searchable $class */
+        /** @var class-string $class */
         $class = $this->argument('model');
 
+        /** @var string $term */
         $term = $this->argument('term');
 
+        /** @var string $fields */
         $fields = $this->option('fields') ?? 'id';
         $fields = explode(',', $fields);
 

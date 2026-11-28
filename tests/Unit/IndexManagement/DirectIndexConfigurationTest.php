@@ -21,6 +21,24 @@ final class DirectIndexConfigurationTest extends TestCase
         self::assertSame('model', $config->getModel());
     }
 
+    public function test_it_can_be_created_without_a_model(): void
+    {
+        $aliasedConfig = AliasedIndexConfiguration::create(
+            name: 'test',
+            aliasConfiguration: IndexAliasConfiguration::create(name: 'test', pruneOldAliases: true),
+            properties: [],
+            settings: [],
+        );
+        $notAliasedConfig = DirectIndexConfiguration::create(
+            name: 'test',
+            properties: [],
+            settings: [],
+        );
+
+        self::assertNull($aliasedConfig->getModel());
+        self::assertNull($notAliasedConfig->getModel());
+    }
+
     public function test_it_verifies_if_it_is_aliased(): void
     {
         $aliasConfig = IndexAliasConfiguration::create(

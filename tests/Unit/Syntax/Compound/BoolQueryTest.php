@@ -7,6 +7,7 @@ namespace JeroenG\Explorer\Tests\Unit\Syntax\Compound;
 use InvalidArgumentException;
 use JeroenG\Explorer\Domain\Syntax\Compound\BoolQuery;
 use JeroenG\Explorer\Domain\Syntax\Matching;
+use JeroenG\Explorer\Domain\Syntax\SyntaxInterface;
 use JeroenG\Explorer\Domain\Syntax\Term;
 use JeroenG\Explorer\Tests\Support\QueryTypeProvider;
 use JeroenG\Explorer\Tests\Support\SyntaxProvider;
@@ -67,7 +68,7 @@ class BoolQueryTest extends TestCase
     }
 
     /**
-     * @param string $className
+     * @param class-string<SyntaxInterface> $className
      * @param array $args
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('syntaxProvider')]

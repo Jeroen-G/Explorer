@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support the type parameter in MultiMatch
 - Update Easy Coding Standard to v13 and migrate its config
 - Removing models from the index now sends a single bulk request instead of one request per model, and respects the `bulk_refresh` setting.
+- Raised the PHPStan level from 5 to 8.
+
+### Fixed
+- `elastic:update` no longer crashes on index configurations without a model: `getModel()` returns `null` for them instead of throwing a `TypeError`, and the alias update job is dispatched to the default queue.
+- `SearchCommand::buildQuery()` throws an `InvalidArgumentException` when no query was set, like `getIndex()` does when no index was set.
 
 ## [4.7.0]
 

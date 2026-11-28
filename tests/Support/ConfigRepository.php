@@ -7,9 +7,10 @@ namespace JeroenG\Explorer\Tests\Support;
 use Illuminate\Contracts\Config\Repository as ConfigContract;
 use Illuminate\Support\Arr;
 
+/** @implements \ArrayAccess<string, mixed> */
 final class ConfigRepository implements \ArrayAccess, ConfigContract
 {
-    protected $items = [];
+    protected array $items = [];
 
     public function __construct(array $items = [])
     {
@@ -30,7 +31,7 @@ final class ConfigRepository implements \ArrayAccess, ConfigContract
         return Arr::get($this->items, $key, $default);
     }
 
-    public function getMany($keys)
+    public function getMany(array $keys): array
     {
         $config = [];
 
@@ -87,6 +88,7 @@ final class ConfigRepository implements \ArrayAccess, ConfigContract
         return $this->get($key);
     }
 
+    /** @param string $key */
     public function offsetSet($key, $value): void
     {
         $this->set($key, $value);

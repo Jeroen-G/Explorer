@@ -11,10 +11,13 @@ use Webmozart\Assert\Assert;
 
 class BoolQuery implements SyntaxInterface
 {
+    /** @var Collection<int, SyntaxInterface> */
     private Collection $must;
 
+    /** @var Collection<int, SyntaxInterface> */
     private Collection $should;
 
+    /** @var Collection<int, SyntaxInterface> */
     private Collection $filter;
 
     private ?string $minimumShouldMatch = null;

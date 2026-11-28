@@ -36,7 +36,7 @@ final class AliasedIndexConfiguration implements AliasedIndexConfigurationInterf
         return $this->name;
     }
 
-    public function getModel(): string
+    public function getModel(): ?string
     {
         return $this->model;
     }

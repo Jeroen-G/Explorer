@@ -14,7 +14,7 @@ class Term implements SyntaxInterface
 
     private ?float $boost;
 
-    public function __construct(string $field, $value = null, ?float $boost = 1.0)
+    public function __construct(string $field, mixed $value = null, ?float $boost = 1.0)
     {
         // ES accepts scalars for term queries in practice (string|int|float|bool).
         Assert::notNull($value, 'Term value must not be null.');

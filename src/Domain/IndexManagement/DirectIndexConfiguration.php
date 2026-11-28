@@ -33,7 +33,7 @@ final class DirectIndexConfiguration implements IndexConfigurationInterface
         return $this->name;
     }
 
-    public function getModel(): string
+    public function getModel(): ?string
     {
         return $this->model;
     }

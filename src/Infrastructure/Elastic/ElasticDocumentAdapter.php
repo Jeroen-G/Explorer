@@ -38,6 +38,7 @@ final class ElasticDocumentAdapter implements DocumentAdapterInterface
         return $response;
     }
 
+    /** @param string $id */
     public function update(string $index, $id, array $data): callable|array
     {
         return $this->client->index([
@@ -47,6 +48,7 @@ final class ElasticDocumentAdapter implements DocumentAdapterInterface
         ])->asArray();
     }
 
+    /** @param string $id */
     public function delete(string $index, $id): void
     {
         try {

@@ -16,8 +16,8 @@ class DistanceFeature implements SyntaxInterface
 
     public function __construct(
         string $field,
-        $pivot,
-        $origin,
+        string $pivot,
+        mixed $origin,
         ?float $boost = 1.0
     ) {
         $this->field = $field;

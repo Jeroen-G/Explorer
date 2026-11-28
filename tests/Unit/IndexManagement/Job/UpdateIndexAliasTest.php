@@ -31,6 +31,21 @@ final class UpdateIndexAliasTest extends MockeryTestCase
         Assert::assertSame(':index:', $subject->index);
     }
 
+    public function testJobCreationWithoutModelUsesTheDefaultQueue(): void
+    {
+        $config = DirectIndexConfiguration::create(
+            name: ':index:',
+            properties: [],
+            settings: [],
+        );
+
+        $subject = UpdateIndexAlias::createFor($config);
+
+        Assert::assertNull($subject->queue);
+        Assert::assertNull($subject->connection);
+        Assert::assertSame(':index:', $subject->index);
+    }
+
     public function testHandleCallsPointToIndex(): void
     {
         $adapter = Mockery::mock(IndexAdapterInterface::class);

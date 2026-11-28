@@ -47,7 +47,7 @@ class ElasticEngine extends Engine
      * Update the given model in the index.
      * The index is deduced from the first model in the collection.
      *
-     * @param  \Illuminate\Database\Eloquent\Collection  $models
+     * @param  \Illuminate\Database\Eloquent\Collection<array-key, Model&Explored>  $models
      * @return void
      */
     public function update($models): void
@@ -90,7 +90,7 @@ class ElasticEngine extends Engine
     /**
      * Perform the given search on the engine.
      *
-     * @param Builder $builder
+     * @param Builder<Model> $builder
      * @return Results
      */
     public function search(Builder $builder): Results
@@ -103,7 +103,7 @@ class ElasticEngine extends Engine
     /**
      * Perform the given search on the engine.
      *
-     * @param Builder $builder
+     * @param Builder<Model> $builder
      * @param  int  $perPage
      * @param  int  $page
      * @return Results
@@ -123,7 +123,7 @@ class ElasticEngine extends Engine
      * Pluck and return the primary keys of the given results.
      *
      * @param  mixed  $results
-     * @return Collection
+     * @return Collection<int, mixed>
      */
     public function mapIds($results): Collection
     {
@@ -135,10 +135,10 @@ class ElasticEngine extends Engine
     /**
      * Map the given results to instances of the given model.
      *
-     * @param Builder $builder
+     * @param Builder<Model> $builder
      * @param  Results  $results
      * @param  Model  $model
-     * @return \Illuminate\Database\Eloquent\Collection
+     * @return Collection<int, Model>
      */
     public function map(Builder $builder, $results, $model): Collection
     {
@@ -164,6 +164,14 @@ class ElasticEngine extends Engine
         })->values();
     }
 
+    /**
+     * Map the given results to instances of the given model via a lazy collection.
+     *
+     * @param Builder<Model> $builder
+     * @param  Results  $results
+     * @param  Model  $model
+     * @return LazyCollection<int, Model>
+     */
     public function lazyMap(Builder $builder, $results, $model): LazyCollection
     {
         Assert::isInstanceOf($results, Results::class);
@@ -229,6 +237,11 @@ class ElasticEngine extends Engine
         $this->indexAdapter->delete($configuration);
     }
 
+    /**
+     * Delete all configured indexes.
+     *
+     * @return void
+     */
     public function deleteAllIndexes()
     {
         $configs = $this->indexConfigurationRepository->getConfigurations();

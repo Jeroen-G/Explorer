@@ -24,11 +24,13 @@ final class ClientExpectation
 
     public function getMock(): Client
     {
+        assert($this->mock instanceof Client);
         return $this->mock;
     }
 
     public function expectSearch(array $input, FakeElasticResponse $response): void
     {
+        assert($this->mock instanceof MockInterface);
         $this->mock
             ->expects('search')
             ->with($input)

@@ -11,6 +11,7 @@ use JeroenG\Explorer\Domain\IndexManagement\AliasedIndexConfigurationInterface;
 use JeroenG\Explorer\Domain\IndexManagement\DirectIndexConfiguration;
 use JeroenG\Explorer\Domain\IndexManagement\IndexAliasConfigurationInterface;
 use JeroenG\Explorer\Domain\IndexManagement\IndexConfigurationInterface;
+use Webmozart\Assert\Assert;
 
 final class ElasticIndexAdapter implements IndexAdapterInterface
 {
@@ -125,6 +126,7 @@ final class ElasticIndexAdapter implements IndexAdapterInterface
         $alias = $aliasConfiguration->getAliasName();
 
         if (!$exists) {
+            Assert::notNull($index, sprintf('No index found for the write alias %s.', $aliasConfiguration->getWriteAliasName()));
             $this->client->indices()->putAlias([
                 'index' => $index,
                 'name' => $aliasConfiguration->getAliasName(),

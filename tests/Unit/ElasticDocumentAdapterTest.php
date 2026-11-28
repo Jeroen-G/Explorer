@@ -25,7 +25,8 @@ class ElasticDocumentAdapterTest extends TestCase
         $logger = new TestLogger();
 
         // Mock Elasticsearch client
-        $client = $this->createMock(Client::class);
+        // The client is final, dg/bypass-finals makes it mockable at runtime.
+        $client = $this->createMock(Client::class); // @phpstan-ignore method.unresolvableReturnType
 
         // Mock response with errors
         $mockResponse = $this->createMock(Elasticsearch::class);

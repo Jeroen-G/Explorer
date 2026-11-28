@@ -13,6 +13,7 @@ class FakeResponse
 {
     private int $statusCode;
 
+    /** @var resource */
     private $body;
 
     /**

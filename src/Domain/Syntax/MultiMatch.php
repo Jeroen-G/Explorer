@@ -12,11 +12,11 @@ class MultiMatch implements SyntaxInterface
 
     private mixed $fuzziness;
 
-    private $prefix_length;
+    private mixed $prefix_length;
 
     private ?string $type;
 
-    public function __construct(string $value, ?array $fields = null, $fuzziness = 'auto', $prefix_length = 0, ?string $type = null)
+    public function __construct(string $value, ?array $fields = null, mixed $fuzziness = 'auto', mixed $prefix_length = 0, ?string $type = null)
     {
         $this->value = $value;
         $this->fields = $fields;
