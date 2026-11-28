@@ -121,7 +121,7 @@ final class ElasticIndexConfigurationRepositoryTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('invalidIndices')]
-    public function test_it_errors_on_invalid_indices($indices, string $error): void
+    public function test_it_errors_on_invalid_indices(array $indices, string $error): void
     {
         $repository = new ElasticIndexConfigurationRepository($indices);
 

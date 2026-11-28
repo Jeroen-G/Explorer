@@ -50,7 +50,7 @@ class BulkUpdateOperationTest extends TestCase
     }
 
     #[DataProvider('iterableInputDataProvider')]
-    public function test_it_builds_from_sources($input): void
+    public function test_it_builds_from_sources(iterable $input): void
     {
         $operation = BulkUpdateOperation::from($input, ':searchable_as:');
 

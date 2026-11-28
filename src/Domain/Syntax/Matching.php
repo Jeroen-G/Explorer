@@ -34,7 +34,7 @@ class Matching implements SyntaxInterface
 
     private ?float $boost = null;
 
-    public function __construct(string $field, $value = null, $fuzziness = 'auto')
+    public function __construct(string $field, mixed $value = null, mixed $fuzziness = 'auto')
     {
         $this->field = $field;
         $this->value = $value;
@@ -168,7 +168,7 @@ class Matching implements SyntaxInterface
         return $this->autoGenerateSynonymsPhraseQuery;
     }
 
-    private function getFuzziness()
+    private function getFuzziness(): mixed
     {
         return $this->fuzziness;
     }
@@ -203,7 +203,7 @@ class Matching implements SyntaxInterface
         return $this->operator;
     }
 
-    private function getMinimumShouldMatch()
+    private function getMinimumShouldMatch(): mixed
     {
         return $this->minimumShouldMatch;
     }

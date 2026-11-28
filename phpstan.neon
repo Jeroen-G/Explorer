@@ -1,16 +1,20 @@
 includes:
     - ./vendor/larastan/larastan/extension.neon
     - ./vendor/phpstan/phpstan-mockery/extension.neon
-    - phpstan-baseline.neon
 
 parameters:
-    level: 5
+    level: 8
     treatPhpDocTypesAsCertain: false
     paths:
         - src
         - tests
     ignoreErrors:
+        -
+            identifier: missingType.iterableValue
+        # The Elasticsearch client returns a promise only when async requests are enabled, which Explorer never does.
+        - '#Call to an undefined method Elastic\\Elasticsearch\\Response\\Elasticsearch\|Http\\Promise\\Promise::as(Array|Bool)\(\)#'
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Model::getScoutModelsByIds#'
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Model::searchableAs#'
         - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Model::withScoutMetadata#'
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Model::syncWithSearchUsing(Queue)?#'
         - '#Access to an undefined property Laravel\\Scout\\Builder&Mockery\\MockInterface::#'

@@ -19,7 +19,7 @@ final class IndexMappingNormalizer
         return $properties;
     }
 
-    private function normalizeElasticType($type): array
+    private function normalizeElasticType(mixed $type): array
     {
         if (is_string($type)) {
             return ['type' => $type];

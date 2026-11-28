@@ -37,6 +37,7 @@ class SearchCommand implements SearchCommandInterface
 
     public function buildQuery(): array
     {
+        Assert::notNull($this->query);
         return $this->query->build();
     }
 }

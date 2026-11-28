@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace JeroenG\Explorer\Infrastructure\Scout;
 
+use Illuminate\Database\Eloquent\Model;
 use JeroenG\Explorer\Application\SearchableFields;
 use JeroenG\Explorer\Application\SearchCommandInterface;
 use JeroenG\Explorer\Domain\Query\Query;
@@ -59,6 +60,7 @@ class ScoutSearchCommandBuilder implements SearchCommandInterface
         $this->boolQuery = new BoolQuery();
     }
 
+    /** @param Builder<Model> $builder */
     public static function wrap(Builder $builder): ScoutSearchCommandBuilder
     {
         $normalizedBuilder = new self();
@@ -332,7 +334,10 @@ class ScoutSearchCommandBuilder implements SearchCommandInterface
         return $this->offset;
     }
 
-    /** @return Sort[] */
+    /**
+     * @param Builder<Model> $builder
+     * @return Sort[]
+     */
     private static function getSorts(Builder $builder): array
     {
         return array_map(static function ($order) {

@@ -58,12 +58,12 @@ class Rescoring
         $this->scoreMode = $scoreMode;
     }
 
-    public function setQueryWeight($queryWeight): void
+    public function setQueryWeight(float $queryWeight): void
     {
         $this->queryWeight = $queryWeight;
     }
 
-    public function setRescoreQueryWeight($rescoreQueryWeight): void
+    public function setRescoreQueryWeight(float $rescoreQueryWeight): void
     {
         $this->rescoreQueryWeight = $rescoreQueryWeight;
     }

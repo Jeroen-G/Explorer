@@ -24,6 +24,7 @@ final class ElasticUpdate extends Command
         IndexConfigurationRepositoryInterface $indexConfigurationRepository,
         Dispatcher $dispatcher
     ): int {
+        /** @var string|null $index */
         $index = $this->argument('index');
 
         /** @var IndexConfigurationInterface[] $allConfigs */

@@ -6,6 +6,7 @@ namespace JeroenG\Explorer\Infrastructure\IndexManagement\Job;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
@@ -23,10 +24,17 @@ final class UpdateIndexAlias implements ShouldQueue
 
     public static function createFor(IndexConfigurationInterface $indexConfiguration): self
     {
+        $job = new self($indexConfiguration->getName());
         $modelClassName = $indexConfiguration->getModel();
+
+        if (is_null($modelClassName)) {
+            return $job;
+        }
+
+        /** @var Model $model */
         $model = new $modelClassName();
 
-        return (new self($indexConfiguration->getName()))
+        return $job
             ->onQueue($model->syncWithSearchUsingQueue())
             ->onConnection($model->syncWithSearchUsing());
     }
